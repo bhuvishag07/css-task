@@ -1,0 +1,101 @@
+/* ===== Base ===== */
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:#ffffff;
+}
+
+/* ===== Live Moving Circles Background ===== */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(#f7b6c8 35px, transparent 36px),
+        radial-gradient(#dcbdf2 35px, transparent 36px),
+        radial-gradient(#b8e0f6 35px, transparent 36px);
+    background-size:120px 120px;
+    background-position:
+        0 0,
+        60px 60px,
+        120px 120px;
+    animation:bgMove 15s linear infinite;
+    opacity:0.9;
+    z-index:-1;
+    will-change:background-position;
+}
+
+/* ===== Flowers inside circles ===== */
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 30% 30%, #ff9eb5 4px, transparent 5px),
+        radial-gradient(circle at 28% 32%, #ff9eb5 4px, transparent 5px),
+        radial-gradient(circle at 32% 32%, #ff9eb5 4px, transparent 5px),
+        radial-gradient(circle at 30% 34%, #ff9eb5 4px, transparent 5px),
+        radial-gradient(circle at 30% 32%, #ffd1dc 3px, transparent 4px);
+    background-size:120px 120px;
+    animation:flowerMove 20s linear infinite;
+    opacity:0.6;
+    z-index:-1;
+}
+
+/* ===== Animations ===== */
+@keyframes bgMove{
+    from{
+        background-position:
+            0 0,
+            60px 60px,
+            120px 120px;
+    }
+    to{
+        background-position:
+            400px 300px,
+            520px 420px,
+            620px 520px;
+    }
+}
+
+@keyframes flowerMove{
+    from{ background-position:0 0; }
+    to{ background-position:300px 300px; }
+}
+
+/* ===== Button ===== */
+button{
+    position:absolute;
+    top:40%;
+    left:50%;
+    transform:translateX(-50%);
+    padding:14px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    background:#ff8fab;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,182,193,0.7);
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff5f8a;
+    transform:translateX(-50%) scale(1.1);
+}
+
+/* ===== Location Text ===== */
+#loc{
+    position:absolute;
+    top:52%;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:18px;
+    font-weight:bold;
+    color:#ff69b4;
+    text-align:center;
+    text-shadow:0 0 10px rgba(255,105,180,0.8);
+}
